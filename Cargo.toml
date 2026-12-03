@@ -1,0 +1,33 @@
+[package]
+name = "opendal-s3-nodejs"
+version = "0.1.0"
+publish = false
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/fagao-ai/opendal-s3"
+rust-version = "1.95"
+
+[lib]
+crate-type = ["cdylib"]
+doc = false
+
+[features]
+default = ["services-s3"]
+services-s3 = ["opendal/services-s3"]
+
+[dependencies]
+futures = "0.3.28"
+napi = { version = "3.2.2", default-features = false, features = ["napi6", "async"] }
+napi-derive = "3.2.2"
+opendal = { version = "0.59.5", features = ["blocking", "layers-throttle"] }
+tokio = { version = "1", features = ["sync"] }
+
+[build-dependencies]
+napi-build = "2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
