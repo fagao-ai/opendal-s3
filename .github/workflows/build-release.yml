@@ -73,6 +73,7 @@ jobs:
         run: |
           find artifacts -name '*.node' -exec cp {} . \;
           ls -lh *.node
+          mkdir -p release
           npm pack --pack-destination release
           ls -lh release
 
