@@ -41,6 +41,9 @@ jobs:
       - name: Build native addon
         run: npm run build
 
+      - name: Smoke test native addon
+        run: node scripts/smoke.cjs
+
       - uses: actions/upload-artifact@v4
         with:
           name: node-${{ matrix.platform }}
